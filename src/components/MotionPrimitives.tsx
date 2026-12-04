@@ -102,9 +102,11 @@ export function Navbar() {
           onClick={() => setActiveHash('')}
           className="flex items-center gap-2.5"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-lg font-extrabold text-white shadow-sm">
-            N
-          </span>
+          <img
+            src="/logo.png"
+            alt="Neighborly"
+            className="h-9 w-9 rounded-xl object-contain"
+          />
           <span className="text-lg font-extrabold tracking-tight text-slate-900">
             Neighborly
           </span>
