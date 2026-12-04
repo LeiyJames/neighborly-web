@@ -1,0 +1,329 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Navbar, FadeIn, FaqAccordion, FeatureGrid } from '../components/MotionPrimitives';
+
+const features = [
+  {
+    title: 'Verified Local Providers',
+    desc: 'Browse trusted neighbors offering plumbing, electrical, cleaning, tutoring, and everyday home services near you.',
+    icon: '🛡️',
+  },
+  {
+    title: 'Customer & Provider Modes',
+    desc: 'Switch seamlessly between hiring help and offering your own skills from a single Neighborly account.',
+    icon: '🔄',
+  },
+  {
+    title: 'Instant Service Booking',
+    desc: 'Pick a category, check transparent rates, attach photos of the job, and book in just a few taps.',
+    icon: '📅',
+  },
+  {
+    title: 'Real-Time In-App Chat',
+    desc: 'Message providers directly to coordinate schedules, share directions, and confirm job details.',
+    icon: '💬',
+  },
+  {
+    title: 'Smart Push Notifications',
+    desc: 'Stay updated with instant alerts for booking confirmations, new messages, and job status changes.',
+    icon: '🔔',
+  },
+  {
+    title: 'Built for Local Communities',
+    desc: 'Designed for Philippine neighborhoods with bilingual support and fast, lightweight mobile performance.',
+    icon: '🏘️',
+  },
+];
+
+const downloadSteps = [
+  {
+    step: '01',
+    title: 'Download the APK',
+    desc: 'Tap the "Download APK (v1.0.0)" button below to save neighborly-v1.0.0.apk (~93.6 MB) to your Android device.',
+  },
+  {
+    step: '02',
+    title: 'Allow Unknown Sources',
+    desc: 'When prompted by Android, open Settings and enable "Allow from this source" for your browser or file manager.',
+  },
+  {
+    step: '03',
+    title: 'Install Neighborly',
+    desc: 'Open the downloaded file from your notification shade or Downloads folder and tap "Install".',
+  },
+  {
+    step: '04',
+    title: 'Open & Connect',
+    desc: 'Launch Neighborly, create your account, and start booking local services or listing your own.',
+  },
+];
+---
+
+<Layout>
+  <Navbar client:load />
+
+  <main>
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-brand-light/60 via-white to-white py-20 sm:py-28">
+      <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+        <FadeIn client:load>
+          <span class="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-light px-3.5 py-1 text-xs font-semibold text-brand">
+            Android Release v1.0.0 • Now Available
+          </span>
+          <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+            Trusted help, right in your <span class="text-brand">neighborhood</span>.
+          </h1>
+          <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
+            Neighborly connects you with verified local service providers for home repairs, cleaning,
+            errands, and more—all in one fast, community-first Android app.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="/downloads/neighborly-v1.0.0.apk"
+              download="neighborly-v1.0.0.apk"
+              class="inline-flex items-center gap-2.5 rounded-2xl bg-brand px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-brand/25 transition hover:-translate-y-0.5 hover:bg-brand-dark"
+            >
+              Download APK (v1.0.0)
+            </a>
+            <a
+              href="#download"
+              class="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-3.5 text-base font-semibold text-slate-700 transition hover:border-brand/40 hover:text-brand"
+            >
+              How to Install
+            </a>
+          </div>
+          <p class="mt-4 text-xs text-slate-500">
+            Package: <code class="rounded bg-slate-100 px-1.5 py-0.5">ph.neighborly.app</code> • Android 7.0+ • 93.6 MB
+          </p>
+        </FadeIn>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="border-t border-slate-100 py-20">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <FadeIn client:visible>
+          <p class="text-sm font-bold uppercase tracking-wider text-brand">About Neighborly</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Built to strengthen local livelihoods
+          </h2>
+          <p class="mt-5 text-lg leading-relaxed text-slate-600">
+            Finding reliable help shouldn't require endless group-chat scrolling. Neighborly brings
+            your barangay's skilled workers and everyday service providers into one organized
+            marketplace—making it effortless for residents to book trusted help and for local
+            providers to grow their income.
+          </p>
+        </FadeIn>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="bg-slate-50/70 py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <FadeIn client:visible className="text-center">
+          <p class="text-sm font-bold uppercase tracking-wider text-brand">Features</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Everything you need in one app
+          </h2>
+        </FadeIn>
+
+        <FeatureGrid client:visible />
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <FadeIn client:visible className="text-center">
+          <p class="text-sm font-bold uppercase tracking-wider text-brand">Simple Pricing</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Free for neighbors. ₱99 for pros.
+          </h2>
+          <p class="mt-3 text-base text-slate-600">
+            No hidden commissions or complicated tiers.
+          </p>
+        </FadeIn>
+
+        <div class="mt-12 grid gap-8 md:grid-cols-2">
+          <FadeIn client:visible delay={0.05}>
+            <div class="flex h-full flex-col justify-between rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+              <div>
+                <h3 class="text-xl font-bold text-slate-900">Neighbor (Customer)</h3>
+                <p class="mt-1 text-sm text-slate-500">For residents booking local services</p>
+                <div class="mt-6 flex items-baseline gap-1">
+                  <span class="text-4xl font-extrabold text-slate-900">₱0</span>
+                  <span class="text-sm font-medium text-slate-500">/ forever</span>
+                </div>
+                <ul class="mt-6 space-y-3 text-sm text-slate-600">
+                  <li>✓ Browse all local service categories</li>
+                  <li>✓ View provider profiles & ratings</li>
+                  <li>✓ Unlimited bookings & in-app chat</li>
+                  <li>✓ Real-time booking notifications</li>
+                </ul>
+              </div>
+              <a
+                href="#download"
+                class="mt-8 block rounded-xl border border-slate-200 bg-slate-50 py-3 text-center text-sm font-bold text-slate-800 transition hover:border-brand hover:text-brand"
+              >
+                Get Started Free
+              </a>
+            </div>
+          </FadeIn>
+
+          <FadeIn client:visible delay={0.12}>
+            <div class="relative flex h-full flex-col justify-between rounded-3xl border-2 border-brand bg-white p-8 shadow-xl shadow-brand/10">
+              <span class="absolute -top-3.5 right-6 rounded-full bg-brand px-3.5 py-1 text-xs font-bold text-white">
+                Most Popular
+              </span>
+              <div>
+                <h3 class="text-xl font-bold text-slate-900">Neighborly Pro (Provider)</h3>
+                <p class="mt-1 text-sm text-slate-500">For skilled workers & local businesses</p>
+                <div class="mt-6 flex items-baseline gap-1">
+                  <span class="text-4xl font-extrabold text-brand">₱99</span>
+                  <span class="text-sm font-medium text-slate-500">/ month</span>
+                </div>
+                <ul class="mt-6 space-y-3 text-sm text-slate-600">
+                  <li>✓ Unlimited service listings & photos</li>
+                  <li>✓ Verified Provider badge on your profile</li>
+                  <li>✓ Priority placement in local search</li>
+                  <li>✓ Direct customer messaging & booking alerts</li>
+                </ul>
+              </div>
+              <a
+                href="/downloads/neighborly-v1.0.0.apk"
+                download="neighborly-v1.0.0.apk"
+                class="mt-8 block rounded-xl bg-brand py-3 text-center text-sm font-bold text-white shadow-md shadow-brand/20 transition hover:bg-brand-dark"
+              >
+                Download App & Join Pro
+              </a>
+            </div>
+          </FadeIn>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step-by-Step Download -->
+    <section id="download" class="bg-slate-900 py-20 text-white">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <FadeIn client:visible className="text-center">
+          <p class="text-sm font-bold uppercase tracking-wider text-emerald-400">
+            Step-by-Step Guide
+          </p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            How to Download & Install Neighborly
+          </h2>
+          <p class="mt-3 text-base text-slate-300">
+            Get the official Android release APK running on your phone in under 2 minutes.
+          </p>
+        </FadeIn>
+
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {downloadSteps.map((s, i) => (
+            <FadeIn client:visible delay={i * 0.08}>
+              <div class="h-full rounded-2xl border border-slate-800 bg-slate-800/60 p-6">
+                <span class="text-3xl font-extrabold text-emerald-400">{s.step}</span>
+                <h3 class="mt-3 text-lg font-bold text-white">{s.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-300">{s.desc}</p>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+
+        <FadeIn client:visible delay={0.2} className="mt-12 text-center">
+          <a
+            href="/downloads/neighborly-v1.0.0.apk"
+            download="neighborly-v1.0.0.apk"
+            class="inline-flex items-center gap-3 rounded-2xl bg-brand px-8 py-4 text-base font-bold text-white shadow-lg shadow-brand/30 transition hover:-translate-y-0.5 hover:bg-emerald-600"
+          >
+            Download neighborly-v1.0.0.apk (93.6 MB)
+          </a>
+        </FadeIn>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <FadeIn client:visible className="mb-10 text-center">
+          <p class="text-sm font-bold uppercase tracking-wider text-brand">FAQ</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Frequently Asked Questions
+          </h2>
+        </FadeIn>
+        <FaqAccordion client:visible />
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="border-t border-slate-100 bg-slate-50/70 py-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <FadeIn client:visible className="text-center">
+          <p class="text-sm font-bold uppercase tracking-wider text-brand">Contact Us</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Questions or feedback?
+          </h2>
+          <p class="mt-3 text-base text-slate-600">
+            Reach out to our team for support, provider onboarding, or partnership inquiries.
+          </p>
+        </FadeIn>
+
+        <FadeIn client:visible delay={0.1}>
+          <form
+            action="mailto:support@neighborly.ph"
+            method="post"
+            enctype="text/plain"
+            class="mt-10 space-y-4 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm"
+          >
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="name" class="block text-sm font-semibold text-slate-700">Name</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Juan Dela Cruz"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
+                />
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-semibold text-slate-700">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="juan@example.com"
+                  class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
+                />
+              </div>
+            </div>
+            <div>
+              <label for="message" class="block text-sm font-semibold text-slate-700">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows={4}
+                required
+                placeholder="How can we help you?"
+                class="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="w-full rounded-xl bg-brand py-3 text-sm font-bold text-white shadow-sm transition hover:bg-brand-dark"
+            >
+              Send Message
+            </button>
+          </form>
+        </FadeIn>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-8 text-center text-sm text-slate-500">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <p>© {new Date().getFullYear()} Neighborly (ph.neighborly.app). All rights reserved.</p>
+    </div>
+  </footer>
+</Layout>
