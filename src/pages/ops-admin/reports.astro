@@ -1,0 +1,12 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { AdminPortal } from '../../components/AdminPortal';
+---
+
+<Layout
+  title="Neighborly Admin — Reports"
+  description="Neighborly staff safety and moderation reports."
+  noindex={true}
+>
+  <AdminPortal client:load initialTab="reports" />
+</Layout>
